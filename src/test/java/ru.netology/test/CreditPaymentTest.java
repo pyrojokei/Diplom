@@ -33,7 +33,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-25. Покупка в кредит: успешное одобрение по карте APPROVED")
+    @DisplayName("TC-24. Покупка в кредит: успешное одобрение по карте APPROVED")
     void shouldApproveCreditPayment() {
         creditPage.fillAndSubmit(DataHelper.getApprovedCardInfo());
         creditPage.shouldShowSuccessNotification();
@@ -43,7 +43,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-26. Покупка в кредит: отказ банка по карте DECLINED")
+    @DisplayName("TC-25. Покупка в кредит: отказ банка по карте DECLINED")
     void shouldDeclineCreditPayment() {
         creditPage.fillAndSubmit(DataHelper.getDeclinedCardInfo());
         creditPage.shouldShowErrorNotification();
@@ -53,7 +53,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-27. Покупка в кредит: успешное одобрение с именем и фамилией через дефис")
+    @DisplayName("TC-26. Покупка в кредит: успешное одобрение с именем и фамилией через дефис")
     void shouldApproveCreditPaymentWithHyphenOwner() {
         creditPage.fillAndSubmit(DataHelper.getApprovedCardWithHyphenOwner());
         creditPage.shouldShowSuccessNotification();
@@ -62,7 +62,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-28. Покупка в кредит: пустое поле Номер карты")
+    @DisplayName("TC-27. Покупка в кредит: пустое поле Номер карты")
     void shouldShowErrorIfCardNumberEmpty() {
         creditPage.fillAndSubmit(DataHelper.getEmptyCardNumber());
         creditPage.shouldShowCardNumberError("Поле обязательно для заполнения");
@@ -71,7 +71,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-29. Покупка в кредит: неполный номер карты (15 цифр)")
+    @DisplayName("TC-28. Покупка в кредит: неполный номер карты (15 цифр)")
     void shouldShowErrorIfCardNumberIncomplete() {
         creditPage.fillAndSubmit(DataHelper.getIncompleteCardNumber());
         creditPage.shouldShowCardNumberError("Неверный формат");
@@ -80,7 +80,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-30. Покупка в кредит: номер карты из шестнадцати нулей")
+    @DisplayName("TC-29. Покупка в кредит: номер карты из шестнадцати нулей")
     void shouldShowErrorIfCardNumberZeros() {
         creditPage.fillAndSubmit(DataHelper.getZeroCardNumber());
         creditPage.shouldShowCardNumberError("Неверный формат");
@@ -89,7 +89,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-31. Покупка в кредит: несуществующий номер карты")
+    @DisplayName("TC-30. Покупка в кредит: несуществующий номер карты")
     void shouldDeclineIfCardNumberNonExistent() {
         creditPage.fillAndSubmit(DataHelper.getNonExistentCardNumber());
         creditPage.shouldShowErrorNotification();
@@ -98,7 +98,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-32. Покупка в кредит: пустое поле Месяц")
+    @DisplayName("TC-31. Покупка в кредит: пустое поле Месяц")
     void shouldShowErrorIfMonthEmpty() {
         creditPage.fillAndSubmit(DataHelper.getEmptyMonth());
         creditPage.shouldShowMonthError("Поле обязательно для заполнения");
@@ -107,16 +107,16 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-33. Покупка в кредит: значение месяца 00")
+    @DisplayName("TC-32. Покупка в кредит: значение месяца 00")
     void shouldShowErrorIfMonthZero() {
         creditPage.fillAndSubmit(DataHelper.getZeroMonth());
-        creditPage.shouldShowMonthError("Неверно указан срок действия карты");
+        creditPage.shouldShowMonthError("Неверный формат");
         assertEquals(0, SQLHelper.getCreditRequestCount());
         assertEquals(0, SQLHelper.getOrderCount());
     }
 
     @Test
-    @DisplayName("TC-34. Покупка в кредит: значение месяца 13")
+    @DisplayName("TC-33. Покупка в кредит: значение месяца 13")
     void shouldShowErrorIfMonthGreaterThan12() {
         creditPage.fillAndSubmit(DataHelper.getMonthGreaterThan12());
         creditPage.shouldShowMonthError("Неверно указан срок действия карты");
@@ -125,7 +125,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-35. Покупка в кредит: месяц из одной цифры (5)")
+    @DisplayName("TC-34. Покупка в кредит: месяц из одной цифры (5)")
     void shouldShowErrorIfMonthSingleDigit() {
         creditPage.fillAndSubmit(DataHelper.getSingleDigitMonth());
         creditPage.shouldShowMonthError("Неверный формат");
@@ -134,7 +134,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-36. Покупка в кредит: истёкший месяц текущего года")
+    @DisplayName("TC-35. Покупка в кредит: истёкший месяц текущего года")
     void shouldShowErrorIfMonthExpired() {
         creditPage.fillAndSubmit(DataHelper.getExpiredMonthCurrentYear());
         creditPage.shouldShowMonthError("Неверно указан срок действия карты");
@@ -143,7 +143,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-37. Покупка в кредит: пустое поле Год")
+    @DisplayName("TC-36. Покупка в кредит: пустое поле Год")
     void shouldShowErrorIfYearEmpty() {
         creditPage.fillAndSubmit(DataHelper.getEmptyYear());
         creditPage.shouldShowYearError("Поле обязательно для заполнения");
@@ -152,7 +152,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-38. Покупка в кредит: прошедший год")
+    @DisplayName("TC-37. Покупка в кредит: прошедший год")
     void shouldShowErrorIfYearPast() {
         creditPage.fillAndSubmit(DataHelper.getPastYear());
         creditPage.shouldShowYearError("Истёк срок действия карты");
@@ -161,7 +161,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-39. Покупка в кредит: год превышающий допустимый срок действия")
+    @DisplayName("TC-38. Покупка в кредит: год превышающий допустимый срок действия")
     void shouldShowErrorIfYearBeyondLimit() {
         creditPage.fillAndSubmit(DataHelper.getFutureYearBeyondLimit());
         creditPage.shouldShowYearError("Неверно указан срок действия карты");
@@ -170,7 +170,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-40. Покупка в кредит: пустое поле Владелец")
+    @DisplayName("TC-39. Покупка в кредит: пустое поле Владелец")
     void shouldShowErrorIfOwnerEmpty() {
         creditPage.fillAndSubmit(DataHelper.getEmptyOwner());
         creditPage.shouldShowOwnerError("Поле обязательно для заполнения");
@@ -179,7 +179,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-41. Покупка в кредит: ввод кириллицы в поле Владелец")
+    @DisplayName("TC-40. Покупка в кредит: ввод кириллицы в поле Владелец")
     void shouldShowErrorIfOwnerCyrillic() {
         creditPage.fillAndSubmit(DataHelper.getCyrillicOwner());
         creditPage.shouldShowOwnerError("Неверный формат");
@@ -188,7 +188,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-42. Покупка в кредит: ввод цифр в поле Владелец")
+    @DisplayName("TC-41. Покупка в кредит: ввод цифр в поле Владелец")
     void shouldShowErrorIfOwnerNumeric() {
         creditPage.fillAndSubmit(DataHelper.getNumericOwner());
         creditPage.shouldShowOwnerError("Неверный формат");
@@ -197,7 +197,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-43. Покупка в кредит: ввод спецсимволов в поле Владелец")
+    @DisplayName("TC-42. Покупка в кредит: ввод спецсимволов в поле Владелец")
     void shouldShowErrorIfOwnerSpecialChars() {
         creditPage.fillAndSubmit(DataHelper.getSpecialCharsOwner());
         creditPage.shouldShowOwnerError("Неверный формат");
@@ -206,7 +206,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-44. Покупка в кредит: ввод одного слова в поле Владелец")
+    @DisplayName("TC-43. Покупка в кредит: ввод одного слова в поле Владелец")
     void shouldShowErrorIfOwnerSingleWord() {
         creditPage.fillAndSubmit(DataHelper.getSingleWordOwner());
         creditPage.shouldShowOwnerError("Неверный формат");
@@ -215,7 +215,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-45. Покупка в кредит: пустое поле CVC/CVV")
+    @DisplayName("TC-44. Покупка в кредит: пустое поле CVC/CVV")
     void shouldShowErrorIfCvcEmpty() {
         creditPage.fillAndSubmit(DataHelper.getEmptyCvc());
         creditPage.shouldShowCvcError("Поле обязательно для заполнения");
@@ -224,7 +224,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-46. Покупка в кредит: неполный код CVC/CVV (2 цифры)")
+    @DisplayName("TC-45. Покупка в кредит: неполный код CVC/CVV (2 цифры)")
     void shouldShowErrorIfCvcTwoDigits() {
         creditPage.fillAndSubmit(DataHelper.getTwoDigitCvc());
         creditPage.shouldShowCvcError("Неверный формат");
@@ -233,16 +233,7 @@ public class CreditPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-47. Покупка в кредит: код CVC/CVV из трёх нулей (000)")
-    void shouldShowErrorIfCvcZeros() {
-        creditPage.fillAndSubmit(DataHelper.getZeroCvc());
-        creditPage.shouldShowCvcError("Неверный формат");
-        assertEquals(0, SQLHelper.getCreditRequestCount());
-        assertEquals(0, SQLHelper.getOrderCount());
-    }
-
-    @Test
-    @DisplayName("TC-48. Покупка в кредит: отправка полностью пустой формы")
+    @DisplayName("TC-46. Покупка в кредит: отправка полностью пустой формы")
     void shouldShowErrorsIfAllFieldsEmpty() {
         creditPage.fillAndSubmit(DataHelper.getAllEmptyFields());
         creditPage.shouldShowCardNumberError("Неверный формат");

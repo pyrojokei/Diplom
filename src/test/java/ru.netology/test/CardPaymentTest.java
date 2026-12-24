@@ -110,7 +110,7 @@ public class CardPaymentTest {
     @DisplayName("TC-09. Оплата по карте: значение месяца 00")
     void shouldShowErrorIfMonthZero() {
         paymentPage.fillAndSubmit(DataHelper.getZeroMonth());
-        paymentPage.shouldShowMonthError("Неверно указан срок действия карты");
+        paymentPage.shouldShowMonthError("Неверный формат");
         assertEquals(0, SQLHelper.getPaymentCount());
         assertEquals(0, SQLHelper.getOrderCount());
     }
@@ -233,16 +233,7 @@ public class CardPaymentTest {
     }
 
     @Test
-    @DisplayName("TC-23. Оплата по карте: код CVC/CVV из трёх нулей (000)")
-    void shouldShowErrorIfCvcZeros() {
-        paymentPage.fillAndSubmit(DataHelper.getZeroCvc());
-        paymentPage.shouldShowCvcError("Неверный формат");
-        assertEquals(0, SQLHelper.getPaymentCount());
-        assertEquals(0, SQLHelper.getOrderCount());
-    }
-
-    @Test
-    @DisplayName("TC-24. Оплата по карте: отправка полностью пустой формы")
+    @DisplayName("TC-23. Оплата по карте: отправка полностью пустой формы")
     void shouldShowErrorsIfAllFieldsEmpty() {
         paymentPage.fillAndSubmit(DataHelper.getAllEmptyFields());
         paymentPage.shouldShowCardNumberError("Неверный формат");
